@@ -1,89 +1,137 @@
-Baik 👍
-Berikut program permainan sepak bola sederhana menggunakan HTML + JavaScript.
-Game ini:
-
-Pemain menggerakkan bola
-
-Ada gawang
-
-Bisa menendang bola ke arah gawang
-
-Skor bertambah jika gol ⚽
-
-
-
----
-
-🎮 Game Sepak Bola Sederhana (HTML)
-
-👉 Cara pakai:
-
-1. Salin semua kode di bawah
-
-
-2. Simpan dengan nama sepakbola.html
-
-
-3. Buka file tersebut di browser (Chrome / Edge / Firefox)
-
-
-
-
----
-
-📄 Kode Lengkap
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Game Sepak Bola Sederhana</title>
+    <title>Sistem Administrasi Rumah Sakit</title>
     <style>
         body {
-            text-align: center;
-            background: #2ecc71;
             font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            margin: 20px;
         }
-        canvas {
-            background: #27ae60;
-            border: 3px solid #fff;
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            border: 1px solid #000;
+            padding: 15px;
+            margin-bottom: 20px;
+            width: 500px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-<h2>⚽ Game Sepak Bola Sederhana</h2>
-<p>Gunakan tombol panah untuk menggerakkan bola</p>
-<p>Skor: <span id="score">0</span></p>
+<h1>Sistem Administrasi Rumah Sakit</h1>
 
-<canvas id="game" width="600" height="400"></canvas>
+<form id="formPasien">
+    <h3>Pendaftaran Pasien</h3>
+
+    <label>Nama Pasien</label>
+    <input type="text" id="nama" required>
+
+    <label>Umur</label>
+    <input type="number" id="umur" required>
+
+    <label>Jenis Kelamin</label>
+    <select id="jk">
+        <option>Laki-laki</option>
+        <option>Perempuan</option>
+    </select>
+
+    <label>Poli Tujuan</label>
+    <select id="poli">
+        <option>Umum</option>
+        <option>Anak</option>
+        <option>Kandungan</option>
+        <option>Gigi</option>
+    </select>
+
+    <label>Dokter</label>
+    <input type="text" id="dokter" required>
+
+    <button type="button" onclick="tambahPasien()">Simpan</button>
+</form>
+
+<h3>Data Pasien</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Umur</th>
+            <th>JK</th>
+            <th>Poli</th>
+            <th>Dokter</th>
+        </tr>
+    </thead>
+    <tbody id="dataPasien">
+    </tbody>
+</table>
 
 <script>
-    const canvas = document.getElementById("game");
-    const ctx = canvas.getContext("2d");
+    let no = 1;
 
-    let score = 0;
+    function tambahPasien() {
+        let nama = document.getElementById("nama").value;
+        let umur = document.getElementById("umur").value;
+        let jk = document.getElementById("jk").value;
+        let poli = document.getElementById("poli").value;
+        let dokter = document.getElementById("dokter").value;
 
-    // Bola
-    let ball = {
-        x: 300,
-        y: 200,
-        r: 10,
-        dx: 0,
-        dy: 0
-    };
+        if (nama === "" || umur === "" || dokter === "") {
+            alert("Lengkapi data!");
+            return;
+        }
 
-    // Gawang
-    let goal = {
-        x: 250,
-        y: 10,
-        width: 100,
-        height: 20
-    };
+        let table = document.getElementById("dataPasien");
+        let row = table.insertRow();
 
-    // Kontrol keyboard
-    document.addEventListener("keydown", function(e) {
-        if (e.key === "ArrowUp") ball.dy = -3;
-        if (e.key === "ArrowDown") ball.dy = 3;
-        if (e.key === "ArrowLeft") ball.dx = -3;
-        if (e
+        row.insertCell(0).innerHTML = no++;
+        row.insertCell(1).innerHTML = nama;
+        row.insertCell(2).innerHTML = umur;
+        row.insertCell(3).innerHTML = jk;
+        row.insertCell(4).innerHTML = poli;
+        row.insertCell(5).innerHTML = dokter;
+
+        document.getElementById("formPasien").reset();
+    }
+</script>
+
+</body>
+</html>
