@@ -2,136 +2,87 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Sistem Administrasi Rumah Sakit</title>
+    <title>Game Slot Sederhana</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #ffffff;
-            color: #000000;
-            margin: 20px;
-        }
-
-        h1 {
+            background: #222;
+            color: white;
             text-align: center;
+            padding-top: 50px;
         }
 
-        form {
-            border: 1px solid #000;
-            padding: 15px;
-            margin-bottom: 20px;
-            width: 500px;
-        }
-
-        label {
-            display: block;
-            margin-top: 10px;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 6px;
-            margin-top: 5px;
+        .slot {
+            font-size: 60px;
+            margin: 10px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: white;
+            color: black;
+            line-height: 80px;
+            border-radius: 10px;
         }
 
         button {
-            margin-top: 15px;
-            padding: 8px 15px;
+            padding: 10px 30px;
+            font-size: 18px;
             cursor: pointer;
+            border-radius: 8px;
+            border: none;
         }
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
+        #score {
+            margin-top: 20px;
+            font-size: 20px;
         }
 
-        table, th, td {
-            border: 1px solid #000;
-        }
-
-        th, td {
-            padding: 8px;
-            text-align: center;
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            color: yellow;
         }
     </style>
 </head>
 <body>
 
-<h1>Sistem Administrasi Rumah Sakit</h1>
+    <h1>🎰 GAME SLOT 🎰</h1>
 
-<form id="formPasien">
-    <h3>Pendaftaran Pasien</h3>
+    <div>
+        <div class="slot" id="slot1">🍒</div>
+        <div class="slot" id="slot2">🍋</div>
+        <div class="slot" id="slot3">🍊</div>
+    </div>
 
-    <label>Nama Pasien</label>
-    <input type="text" id="nama" required>
+    <br>
+    <button onclick="spin()">SPIN</button>
 
-    <label>Umur</label>
-    <input type="number" id="umur" required>
+    <div id="result"></div>
+    <div id="score">Skor: 0</div>
 
-    <label>Jenis Kelamin</label>
-    <select id="jk">
-        <option>Laki-laki</option>
-        <option>Perempuan</option>
-    </select>
+    <script>
+        const symbols = ["🍒", "🍋", "🍊", "⭐", "🔔"];
+        let score = 0;
 
-    <label>Poli Tujuan</label>
-    <select id="poli">
-        <option>Umum</option>
-        <option>Anak</option>
-        <option>Kandungan</option>
-        <option>Gigi</option>
-    </select>
+        function spin() {
+            let s1 = symbols[Math.floor(Math.random() * symbols.length)];
+            let s2 = symbols[Math.floor(Math.random() * symbols.length)];
+            let s3 = symbols[Math.floor(Math.random() * symbols.length)];
 
-    <label>Dokter</label>
-    <input type="text" id="dokter" required>
+            document.getElementById("slot1").innerHTML = s1;
+            document.getElementById("slot2").innerHTML = s2;
+            document.getElementById("slot3").innerHTML = s3;
 
-    <button type="button" onclick="tambahPasien()">Simpan</button>
-</form>
+            if (s1 === s2 && s2 === s3) {
+                score += 10;
+                document.getElementById("result").innerHTML = "🎉 MENANG! +10 Skor";
+            } else {
+                document.getElementById("result").innerHTML = "Coba lagi!";
+            }
 
-<h3>Data Pasien</h3>
-
-<table>
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>Nama</th>
-            <th>Umur</th>
-            <th>JK</th>
-            <th>Poli</th>
-            <th>Dokter</th>
-        </tr>
-    </thead>
-    <tbody id="dataPasien">
-    </tbody>
-</table>
-
-<script>
-    let no = 1;
-
-    function tambahPasien() {
-        let nama = document.getElementById("nama").value;
-        let umur = document.getElementById("umur").value;
-        let jk = document.getElementById("jk").value;
-        let poli = document.getElementById("poli").value;
-        let dokter = document.getElementById("dokter").value;
-
-        if (nama === "" || umur === "" || dokter === "") {
-            alert("Lengkapi data!");
-            return;
+            document.getElementById("score").innerHTML = "Skor: " + score;
         }
-
-        let table = document.getElementById("dataPasien");
-        let row = table.insertRow();
-
-        row.insertCell(0).innerHTML = no++;
-        row.insertCell(1).innerHTML = nama;
-        row.insertCell(2).innerHTML = umur;
-        row.insertCell(3).innerHTML = jk;
-        row.insertCell(4).innerHTML = poli;
-        row.insertCell(5).innerHTML = dokter;
-
-        document.getElementById("formPasien").reset();
-    }
-</script>
+    </script>
 
 </body>
 </html>
